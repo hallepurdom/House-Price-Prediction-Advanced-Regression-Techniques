@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_house_price_glm_neighborhoods",
+  "source_file": "HouseSalePriceAnalysis.sas",
+  "source_blob_sha": "2559bf97216df6d7574e1c8bbba525778fd025db",
+  "source_commit": "c2e1043b9d70de113bd225252388bb3b2262a63d",
+  "notes": "Their SAS: two PROC IMPORTs, SGSCATTER plots, log transforms and two PROC GLM ANCOVA fits for NAmes/Edwards/BrkSide. Edits: IMPORT paths point to train.csv/test.csv written by autoexec from a 33-row sample of their data; leading '#' comment lines changed to '*' comments. Analysis steps untouched."
+}
