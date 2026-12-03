@@ -1,0 +1,143 @@
+                                                   The Jenner System              16:28 Thursday, December 3, 2026     1
+
+                                                                     Gr
+                                                                     Liv     Sale
+                                      Obs     Id    Neighborhood    Area     Price
+
+                                        1     15      NAmes         1253    157000
+                                        2     17      NAmes         1004    149000
+                                        3     20      NAmes         1339    139000
+                                        4     27      NAmes          900    134800
+                                        5     29      NAmes         1600    207500
+                                        6     34      NAmes         1700    165500
+                                        7     38      NAmes         1297    153000
+                                        8     39      NAmes         1057    109000
+                                        9     40      Edwards       1152     82000
+                                       10     98      Edwards        960     94750
+                                       11     99      Edwards        835     83000
+                                       12    111      Edwards       1855    136900
+                                       13    118      Edwards       1125    155000
+                                       14    146      Edwards       1709    130000
+                                       15    156      Edwards       1096     79000
+                                       16    166      Edwards       1355    127500
+                                       17     10      BrkSide       1077    118000
+                                       18     16      BrkSide        854    132000
+                                       19     30      BrkSide        520     68500
+                                       20     52      BrkSide       1176    114500
+                                       21     78      BrkSide       1285    127000
+                                       22    147      BrkSide        875    105000
+                                       23    150      BrkSide       1344    115000
+                                       24    185      BrkSide       1252    127000
+                                       25      1      CollgCr       1710    208500
+                                       26      3      CollgCr       1786    223500
+                                       27     14      CollgCr       1494    279500
+
+                                                   The Jenner System              16:28 Thursday, December 3, 2026     2
+
+                                                                          Gr
+                                                                          Liv
+                                          Obs     Id     Neighborhood    Area
+
+                                           1     1461       NAmes         896
+                                           2     1462       NAmes        1329
+                                           3     1470       NAmes         882
+                                           4     1471       NAmes        1337
+                                           5     1510       NAmes        1232
+                                           6     1511       NAmes        1209
+
+                                                   The Jenner System              16:28 Thursday, December 3, 2026     3
+
+                                                   The GLM Procedure
+                                                Class Level Information           
+
+                                     Class           Levels  Values               
+                                     ------------  --------  ---------------------
+                                     Neighborhood         3  BrkSide Edwards NAmes
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        24
+
+                                                   The GLM Procedure
+                                             Dependent Variable: SalePrice                       
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   3     14757203304   4919067768     11.94    0.0001
+                       Error                  20      8242634092    412131705                    
+                       Corrected Total        23     22999837396                                 
+
+                                     R-Square  Coeff Var  Root MSE  SalePrice Mean
+                                     --------  ---------  --------  --------------
+                                     0.641622   16.18713  20301.03        125414.6
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          GrLivArea            1  8080877413   8080877413     19.61    0.0003
+                          Neighborhood         2  6676325892   3338162946      8.10    0.0027
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          GrLivArea            1   6349020596   6349020596     15.41    0.0008
+                          Neighborhood         2   6676325892   3338162946      8.10    0.0027
+
+                                                  Parameter Estimates                                             
+
+     Parameter                   Estimate  Standard Error   t Value  Pr > |t|  95% Confidence Limits              
+     --------------------  --------------  --------------  --------  --------  ---------------------  ------------
+     Intercept              80250.81215 B     19603.25153      4.09    0.0006            39359.14600  121142.47829
+     GrLivArea                 56.43286          14.37794      3.92    0.0008               26.44100      86.42472
+     Neighborhood BrkSide  -26010.39262 B     10635.70271     -2.45    0.0238           -48196.07971   -3824.70553
+     Neighborhood Edwards  -40386.84125 B     10151.14508     -3.98    0.0007           -61561.75882  -19211.92367
+     Neighborhood NAmes         0.00000 B               .         .         .                                     
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The Jenner System              16:28 Thursday, December 3, 2026     4
+
+                                                   The GLM Procedure
+                                                Class Level Information           
+
+                                     Class           Levels  Values               
+                                     ------------  --------  ---------------------
+                                     Neighborhood         3  BrkSide Edwards NAmes
+
+                                         Number of Observations Read        30
+                                         Number of Observations Used        24
+
+                                                   The GLM Procedure
+                                            Dependent Variable: logSalePrice                     
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   3      1.04759491   0.34919830     13.16    <.0001
+                       Error                  20      0.53084460   0.02654223                    
+                       Corrected Total        23      1.57843950                                 
+
+                                    R-Square  Coeff Var  Root MSE  logSalePrice Mean
+                                    --------  ---------  --------  -----------------
+                                    0.663690   1.391552  0.162918           11.70763
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          logGrLivArea         1  0.63892874   0.63892874     24.07    <.0001
+                          Neighborhood         2  0.40866617   0.20433308      7.70    0.0033
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          logGrLivArea         1   0.52257760   0.52257760     19.69    0.0003
+                          Neighborhood         2   0.40866617   0.20433308      7.70    0.0033
+
+                                                  Parameter Estimates                                             
+
+     Parameter                   Estimate  Standard Error   t Value  Pr > |t|  95% Confidence Limits              
+     --------------------  --------------  --------------  --------  --------  ---------------------  ------------
+     Intercept              7.806268574 B      0.92794823      8.41    <.0001            5.870602476   9.741934673
+     logGrLivArea           0.576834253        0.13000030      4.44    0.0003            0.305658384   0.848010122
+     Neighborhood BrkSide  -0.174105476 B      0.08586063     -2.03    0.0561           -0.353207605   0.004996654
+     Neighborhood Edwards  -0.319529374 B      0.08149292     -3.92    0.0008           -0.489520618  -0.149538129
+     Neighborhood NAmes     0.000000000 B               .         .         .                                     
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+

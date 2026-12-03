@@ -1,0 +1,188 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample of train.csv / test.csv (Id, Neighborhood, GrLivArea, SalePrice), written next to the script so its PROC IMPORT steps can read them */
+5          data _null_;
+6            file "train.csv";
+7            input;
+8            put _infile_;
+9            datalines;
+38         ;
+39         run;
+NOTE: DATA _null_
+
+NOTE: Writing to file 'train.csv' (/tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/train.csv)
+NOTE: Processing inline DATALINES (28 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         data _null_;
+42           file "test.csv";
+43           input;
+44           put _infile_;
+45           datalines;
+53         ;
+54         run;
+NOTE: DATA _null_
+
+NOTE: Writing to file 'test.csv' (/tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/test.csv)
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55         PROC IMPORT DATAFILE= "train.csv"
+56         			OUT=WORK.TRAINSET REPLACE
+57                     DBMS=CSV;
+58              DATAROW=2;
+59         RUN;
+NOTE: PROC IMPORT datafile=train.csv out=WORK.TRAINSET
+
+27 rows created in WORK.TRAINSET from train.csv.
+NOTE: WORK.TRAINSET data set was successfully created.
+60
+61         PROC IMPORT DATAFILE= "test.csv"
+62         			OUT=WORK.TESTSET REPLACE
+63                     DBMS=CSV;
+64              DATAROW=2;
+65         RUN;
+NOTE: PROC IMPORT datafile=test.csv out=WORK.TESTSET
+
+6 rows created in WORK.TESTSET from test.csv.
+NOTE: WORK.TESTSET data set was successfully created.
+66
+67         proc print data=work.trainset;
+68         run;
+NOTE: PROC PRINT data=WORK.TRAINSET
+
+NOTE: PROC PRINT completed: 27 observations printed, 4 variables
+
+NOTE: There were 27 observations read from the data set WORK.TRAINSET.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70         proc print data=work.testset;
+71         run;
+NOTE: PROC PRINT data=WORK.TESTSET
+
+NOTE: PROC PRINT completed: 6 observations printed, 3 variables
+
+NOTE: There were 6 observations read from the data set WORK.TESTSET.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         data trainset2;
+74           set trainset testset;
+75         run;
+NOTE: DATA WORK.TRAINSET2
+
+
+NOTE: There were 27 observations read from the data set WORK.TRAINSET.
+NOTE: There were 6 observations read from the data set WORK.TESTSET.
+NOTE: The data set WORK.TRAINSET2 has 33 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76
+77         * QOI: Is there a difference in SalePrice for houses in NAmes, Edwards, or BrkSide related to GrLivArea (sq ft of living room);
+78
+79         * Step 1: Plot the Data;
+80         ods html style=BarrettsBlue;
+WARNING: Style BARRETTSBLUE not found; ODS HTML uses its default style instead.
+NOTE: ODS HTML: no FILE=/BODY= given; defaulting output to sashtml.htm.
+NOTE: ODS HTML: Destination opened (file=sashtml.htm).
+81         proc sgscatter data = trainset2
+82         				(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"));
+83         plot SalePrice*GrLivArea / group=Neighborhood;
+84         title "Square Footage of Living Room vs. Sales Price";
+85         label SalePrice="Sale Price" GrLivArea="Square Footage of Living Room";
+86         run;
+NOTE: PROC SGSCATTER data=WORK.TRAINSET2
+
+NOTE: PROC SGSCATTER output written to: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/sgscatter.svg
+87
+88         * Log Transform may be needed;
+89         data logSalePriceGrLivArea;
+90         	set trainset2;
+91         	logSalePrice = log(SalePrice);
+92         	logGrLivArea = log(GrLivArea);
+93         ;
+94
+95         proc sgscatter data = logSalePriceGrLivArea
+NOTE: DATA WORK.LOGSALEPRICEGRLIVAREA
+
+
+NOTE: There were 33 observations read from the data set WORK.TRAINSET2.
+NOTE: The data set WORK.LOGSALEPRICEGRLIVAREA has 33 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96         				(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"));
+97         plot SalePrice*logGrLivArea / group=Neighborhood;
+98         title1 "Log Square Footage of Living Room vs. Sales Price";
+99         label SalePrice="Sale Price" GrLivArea="Square Footage of Living Room";
+100        run;
+NOTE: PROC SGSCATTER data=WORK.LOGSALEPRICEGRLIVAREA
+
+NOTE: PROC SGSCATTER output written to: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/sgscatter1.svg
+101
+102        proc sgscatter data = logSalePriceGrLivArea
+103        				(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"));
+104        plot logSalePrice*GrLivArea / group=Neighborhood;
+105        title2 "Square Footage of Living Room vs. Log Sales Price";
+106        label SalePrice="Sale Price" GrLivArea="Square Footage of Living Room";
+107        run;
+NOTE: PROC SGSCATTER data=WORK.LOGSALEPRICEGRLIVAREA
+
+NOTE: PROC SGSCATTER output written to: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/sgscatter2.svg
+108
+109        proc sgscatter data = logSalePriceGrLivArea
+110        				(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"));
+111        plot logSalePrice*logGrLivArea / group=Neighborhood;
+112        title3 "Log Square Footage of Living Room vs. Log Sales Price";
+113        label SalePrice="Log Sale Price" GrLivArea="Log Square Footage of Living Room";
+114        run;
+NOTE: PROC SGSCATTER data=WORK.LOGSALEPRICEGRLIVAREA
+
+NOTE: PROC SGSCATTER output written to: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/sgscatter3.svg
+115
+116        title1;
+117        title2;
+118        title3;
+119        * Construct a Model;
+120        * SalePrice = beta_0 + beta_1*GrLivArea Ask Halle what model she fitted;
+121        proc glm data = logSalePriceGrLivArea
+122        			(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"))
+123        			plots = all;
+124          class Neighborhood;
+125          model SalePrice = GrLivArea Neighborhood / solution clparm;
+126        run;
+127
+128        proc glm data = logSalePriceGrLivArea
+NOTE: PROC GLM data=WORK.LOGSALEPRICEGRLIVAREA
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_ancovaplot.svg
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_diagnostics.svg
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_residualplots.svg
+129        			(where=(Neighborhood eq "NAmes" | Neighborhood eq "Edwards" | Neighborhood eq "BrkSide"))
+130        			plots = all;
+131          class Neighborhood;
+132          model logSalePrice = logGrLivArea Neighborhood / solution clparm;
+133        run;
+134
+135
+136
+NOTE: PROC GLM data=WORK.LOGSALEPRICEGRLIVAREA
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_ancovaplot1.svg
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_diagnostics1.svg
+NOTE: ODS plot written: /tmp/work/r_b3ad64ce2aee4dbd91cc1c4010d82db2/glm_residualplots1.svg

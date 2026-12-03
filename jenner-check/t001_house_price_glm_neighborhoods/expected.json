@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-03T16:28:56.549113Z",
+  "_captured_run_id": "r_b3ad64ce2aee4dbd91cc1c4010d82db2",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.TRAINSET2 has 33 observations and 4 variables.",
+    "NOTE: The data set WORK.LOGSALEPRICEGRLIVAREA has 33 observations and 6 variables.",
+    "NOTE: PROC GLM data=WORK.LOGSALEPRICEGRLIVAREA",
+    "NOTE: PROC SGSCATTER data=WORK.LOGSALEPRICEGRLIVAREA"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Style BARRETTSBLUE not found; ODS HTML uses its default style instead."
+    ]
+  }
+}
